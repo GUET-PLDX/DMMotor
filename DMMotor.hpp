@@ -13,8 +13,8 @@ depends: []
 
 #include "Motor.hpp"
 #include "can.hpp"
-#include "latest_snapshot.hpp"
 #include "float_encoder.hpp"
+#include "latest_snapshot.hpp"
 #include "libxr.hpp"
 #include "libxr_def.hpp"
 #include "libxr_mem.hpp"
@@ -307,7 +307,8 @@ class DMMotor : public Motor {
     LibXR::CAN::ClassicPack pack;
     uint64_t received_time_us;
   };
-  LibXR::LatestSnapshot<TimestampedFeedback> feedback_frame_{TimestampedFeedback{}};
+  LibXR::LatestSnapshot<TimestampedFeedback> feedback_frame_{
+      TimestampedFeedback{}};
 
   /**
    * @brief CAN 接收回调的静态包装函数
